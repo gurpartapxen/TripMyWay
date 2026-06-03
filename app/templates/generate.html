@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generated Plan — TripMyWay</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}?v=2">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --secondary: #4f46e5;
+
+      --light: #ffffff;
+      --dark: #111827;
+
+      --text: #1f2937;
+      --muted: #6b7280;
+
+      --glass: rgba(255, 255, 255, 0.38);
+      --glass-strong: rgba(255, 255, 255, 0.55);
+
+      --border: rgba(255, 255, 255, 0.45);
+
+      --shadow:
+        0 20px 60px rgba(0, 0, 0, 0.10);
+
+      --radius: 28px;
+    }
+
+    /* =========================
+   GLOBAL
+========================= */
+
+    html,
+    body {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+
+      font-family: "Poppins", sans-serif;
+
+      color: var(--text);
+
+      background:
+        linear-gradient(180deg,
+          #c6e6f7 0%,
+          #edf7ff 40%,
+          #fffaf8 100%);
+
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================
+   SCROLLBAR
+========================= */
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background:
+        linear-gradient(180deg,
+          #7c3aed,
+          #b799ff);
+
+      border-radius: 999px;
+    }
+
+    /* =========================
+   NAVBAR
+========================= */
+
+    .navbar {
+      background:
+        rgba(255, 255, 255, 0.58);
+
+      backdrop-filter: blur(18px);
+
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.35);
+
+      padding: 16px 0;
+
+      transition: .4s ease;
+
+      z-index: 999;
+    }
+
+    .navbar.shrink {
+      padding: 10px 0;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-brand {
+      font-size: 1.7rem;
+      font-weight: 800;
+
+      background:
+        linear-gradient(90deg,
+          var(--primary),
+          var(--secondary));
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      position: relative;
+
+      color: var(--text) !important;
+
+      font-weight: 500;
+
+      padding: 10px 16px !important;
+
+      border-radius: 14px;
+
+      transition: .3s ease;
+    }
+
+    .nav-link:hover {
+      background:
+        rgba(124, 58, 237, 0.08);
+
+      color: var(--primary) !important;
+
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background:
+        rgba(124, 58, 237, 0.12);
+
+      color: var(--primary) !important;
+
+      font-weight: 600;
+    }
+
+    /* =========================
+   HERO
+========================= */
+
+    .hero {
+      padding-top: 120px;
+      padding-bottom: 35px;
+    }
+
+    /* =========================
+   GLASS EFFECT
+========================= */
+
+    .card-glass,
+    .weather-card,
+    .poi,
+    .nearby-card,
+    .modal-content,
+    .offcanvas,
+    .alert,
+    .spinner {
+
+      background:
+        var(--glass) !important;
+
+      backdrop-filter: blur(18px);
+
+      border:
+        1px solid rgba(255, 255, 255, 0.45) !important;
+
+      border-radius: 30px !important;
+
+      box-shadow: var(--shadow);
+
+      overflow: hidden;
+
+      position: relative;
+    }
+
+    .card-glass::before,
+    .weather-card::before,
+    .poi::before {
+      content: "";
+
+      position: absolute;
+
+      width: 260px;
+      height: 260px;
+
+      top: -120px;
+      right: -80px;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(rgba(124, 58, 237, 0.14),
+          transparent);
+    }
+
+    /* =========================
+   BUTTONS
+========================= */
+
+    .btn {
+      border: none !important;
+
+      border-radius: 18px !important;
+
+      padding: 13px 22px;
+
+      font-weight: 600;
+
+      transition: all .35s ease;
+    }
+
+    .btn-primary {
+      background:
+        linear-gradient(135deg,
+          #7c3aed,
+          #a78bfa) !important;
+
+      color: #ffffff !important;
+
+      box-shadow:
+        0 10px 25px rgba(124, 58, 237, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform:
+        translateY(-3px);
+
+      box-shadow:
+        0 18px 38px rgba(124, 58, 237, 0.32);
+    }
+
+    .btn-outline-primary {
+      background: #ffffff !important;
+
+      color: #111827 !important;
+
+      border: none !important;
+
+      font-weight: 600;
+    }
+
+    .btn-outline-primary:hover {
+      background:
+        rgba(124, 58, 237, 0.08) !important;
+
+      color: #7c3aed !important;
+    }
+
+    .btn-sm {
+      min-height: 46px;
+
+      padding: 10px 18px;
+    }
+
+    .btn i {
+      color: inherit;
+    }
+
+    /* =========================
+   FORM ELEMENTS
+========================= */
+
+    .form-control,
+    .form-select {
+      border: none !important;
+
+      border-radius: 18px !important;
+
+      padding: 14px 18px;
+
+      background: #ffffff;
+
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border: none !important;
+
+      box-shadow:
+        0 0 0 4px rgba(124, 58, 237, 0.15) !important;
+    }
+
+    /* =========================
+   CHECKBOXES
+========================= */
+
+    .form-check-input {
+      width: 18px;
+      height: 18px;
+
+      border-radius: 6px !important;
+
+      cursor: pointer;
+    }
+
+    .form-check-input:checked {
+      background-color: #7c3aed;
+      border-color: #7c3aed;
+    }
+
+    /* =========================
+   DAY TABS
+========================= */
+
+    .nav-pills {
+      gap: 12px;
+    }
+
+    .nav-pills .nav-link {
+      border-radius: 999px !important;
+
+      background:
+        rgba(255, 255, 255, 0.55);
+
+      padding: 12px 24px !important;
+
+      font-weight: 600;
+
+      color: #1f2937 !important;
+
+      transition: .35s ease;
+    }
+
+    .nav-pills .nav-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .nav-pills .nav-link.active {
+      background:
+        linear-gradient(135deg,
+          #7c3aed,
+          #b18cff) !important;
+
+      color: #ffffff !important;
+
+      font-weight: 700;
+
+      box-shadow:
+        0 12px 30px rgba(124, 58, 237, 0.28);
+    }
+
+    /* =========================
+   CARDS
+========================= */
+
+    .weather-card {
+      padding: 24px;
+    }
+
+    .nearby-card {
+      padding: 18px;
+
+      margin-bottom: 14px;
+
+      transition: .35s ease;
+    }
+
+    .nearby-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .poi {
+      padding: 24px;
+
+      margin-bottom: 22px;
+
+      transition: .35s ease;
+    }
+
+    .poi:hover {
+      transform: translateY(-6px);
+
+      box-shadow:
+        0 20px 40px rgba(124, 58, 237, 0.15);
+    }
+
+    /* =========================
+   TEXT
+========================= */
+
+    .smallmuted,
+    .tiny {
+      color: var(--muted);
+    }
+
+    .tiny {
+      font-size: .92rem;
+    }
+
+    /* =========================
+   PILLS
+========================= */
+
+    .pill,
+    .chip {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 8px 15px;
+
+      border-radius: 999px;
+
+      background:
+        rgba(255, 255, 255, 0.82);
+
+      font-weight: 600;
+
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    /* =========================
+   BACK TO TOP
+========================= */
+
+    #backToTop {
+      position: fixed;
+
+      right: 18px;
+      bottom: 18px;
+
+      z-index: 999;
+
+      display: none;
+
+      border-radius: 50% !important;
+    }
+
+    /* =========================
+   FOOTER
+========================= */
+
+    footer {
+      margin-top: 80px;
+
+      padding: 60px 0 30px;
+
+      background:
+        linear-gradient(135deg,
+          #111827,
+          #1f2937);
+
+      color: #ffffff;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-links h5 {
+      margin-bottom: 18px;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+
+      text-decoration: none;
+
+      margin-bottom: 12px;
+
+      transition: .3s ease;
+
+      font-weight: 500;
+
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links a i {
+      font-size: 12px;
+      color: #a78bfa;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+
+      transform: translateX(6px);
+    }
+
+    /* =========================
+   LOGO
+========================= */
+
+    .logo-img {
+      width: 48px;
+      height: 48px;
+
+      object-fit: cover;
+
+      border-radius: 12px;
+
+      background: #ffffff;
+
+      padding: 4px;
+
+      box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* =========================
+   MOBILE
+========================= */
+
+    @media(max-width:992px) {
+
+      .hero {
+        padding-top: 110px;
+      }
+
+      .card-glass {
+        padding: 24px !important;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      /* =========================
+   SEARCH NEARBY UI FIX
+========================= */
+
+      /* =========================
+   SEARCH NEARBY UI FIX
+========================= */
+
+      .toolbelt {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 18px;
+      }
+
+      /* checkbox row */
+      .search-options {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+
+      /* checkbox label */
+      .custom-check {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        font-size: 1rem;
+        font-weight: 500;
+
+        color: #374151;
+
+        cursor: pointer;
+      }
+
+      /* checkbox */
+      .custom-check input {
+        width: 20px;
+        height: 20px;
+
+        accent-color: #7c3aed;
+
+        cursor: pointer;
+      }
+
+      /* controls row */
+      .search-controls {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      /* dropdown */
+      .radius-select {
+        min-width: 260px;
+        height: 58px;
+
+        border-radius: 20px !important;
+
+        font-size: 1rem;
+      }
+
+      /* nearby button */
+      .nearby-btn {
+        min-width: 220px;
+        height: 58px;
+
+        border-radius: 20px !important;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 1rem;
+        font-weight: 600;
+
+        margin-top: 4px;
+      }
+
+      /* info text */
+      #nearbyPanel {
+        margin-top: 18px !important;
+      }
+
+      /* search card */
+      .card-glass.p-3 {
+        padding: 28px !important;
+      }
+
+      .search-options {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .custom-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        font-size: 1.05rem;
+        font-weight: 500;
+
+        cursor: pointer;
+
+        color: #1f2937;
+      }
+
+      .custom-check input {
+        width: 20px;
+        height: 20px;
+
+        accent-color: #7c3aed;
+
+        cursor: pointer;
+      }
+
+      .search-controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .radius-select {
+        min-width: 220px;
+        max-width: 240px;
+      }
+
+      .nearby-btn {
+        min-width: 190px;
+        height: 54px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 16px;
+      }
+
+      /* =========================
+   MOBILE FIX
+========================= */
+
+      @media(max-width:768px) {
+
+        .search-options {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+        }
+
+        .search-controls {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 16px;
+        }
+
+        .radius-select {
+          width: 100%;
+          max-width: 100%;
+        }
+
+        .nearby-btn {
+
+          min-width: 220px;
+
+          height: 56px;
+
+          display: flex;
+
+          align-items: center;
+
+          justify-content: center;
+
+          white-space: nowrap;
+        }
+
+        .radius-select {
+          max-width: 100%;
+        }
+
+        .nearby-btn {
+          width: 100%;
+        }
+
+      }
+
+      .form-select {
+        width: 100% !important;
+      }
+
+      .weather-card,
+      .nearby-card {
+        padding: 20px;
+      }
+    }
+
+    @media(max-width:768px) {
+
+      .navbar-brand {
+        font-size: 1.15rem;
+      }
+
+      .hero {
+        padding-top: 100px;
+      }
+
+      .nav-pills {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 10px;
+      }
+
+      .nav-pills .nav-link {
+        white-space: nowrap;
+      }
+
+      h1 {
+        font-size: 2rem !important;
+      }
+    }
+
+    .nearby-search-card {
+      padding: 32px !important;
+    }
+
+    /* Add this to your main CSS styles */
+    .search-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      /* Adjust this value to get your perfect spacing */
+      flex-wrap: wrap;
+    }
+
+    @media(max-width:992px) {
+
+      /* controls row */
+      .search-controls {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+    }
+
+    .weather-card,
+    .weather-card * {
+      pointer-events: auto !important;
+    }
+
+    #btnWeather {
+      position: relative;
+      z-index: 9999 !important;
+    }
+
+    .weather-card {
+      padding: 32px !important;
+    }
+
+    .weather-card,
+    .nearby-search-card {
+      height: 100%;
+      min-height: 235px;
+      /* adjust as needed */
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- GLOBAL LOAD BAR -->
+  <div id="loadbar"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top navbar-light">
+
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+
+        <img src="/static/images/tour-ps-logo.png" alt="Logo" class="logo-img">
+
+        <span>TRIP MY WAY</span>
+
+      </a>
+
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
+          <li class="nav-item">
+            <a class="nav-link" href="/home">
+              <i class="fas fa-house me-1"></i>
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/sightseeing_suggestion">
+              <i class="fas fa-location-dot me-1"></i>
+              Locations
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active" href="/hotel">
+              <i class="fas fa-hotel me-1"></i>
+              Hotels
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/findmyway">
+              <i class="fas fa-map-location-dot me-1"></i>
+              Find My Way
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/hotels_reviews">
+              <i class="fas fa-star me-1"></i>
+              Reviews
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/routefinder">
+              <i class="fas fa-route me-1"></i>
+              Route Finder
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HEADER -->
+  <section class="hero">
+    <div class="container">
+      <div class="card-glass p-4 p-md-5">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Your City Plan</h1>
+            <div class="smallmuted">
+              <span id="summary-city">{{ city or '' }}</span>,
+              <span id="summary-state">{{ state or '' }}</span> •
+              <span id="summary-days">{{ days or '' }}</span> day(s) •
+              <span id="summary-time">{{ start_time or '' }}–{{ stop_time or '' }}</span>
+              <span id="summary-lat" hidden>{{ lat }}</span>
+              <span id="summary-lon" hidden>{{ lon }}</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="smallmuted mt-2">Categories:
+          <span id="summary-cats">{{ (categories|join(', ')) if categories else '' }}</span>
+        </div>
+
+        <!-- ---------------- ADDED: WEATHER + NEARBY CONTROLS ---------------- -->
+        <div class="mt-4">
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-lg-6">
+              <div class="weather-card h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <div class="fw-semibold"><i class="bi bi-cloud-sun me-1"></i>Destination Weather</div>
+                    <div class="tiny">Powered by OpenWeather</div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <button id="btnWeather" type="button" class="btn btn-sm btn-primary" onclick="handleWeatherClick()">
+
+                      <i class="bi bi-arrow-clockwise me-1"></i>
+                      Get Weather
+
+                    </button>
+                  </div>
+                </div>
+                <div id="weatherPanel" class="mt-2">
+                  <div class="tiny dim">Click “Get Weather” to load current conditions.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="card-glass nearby-search-card h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="fw-semibold"><i class="bi bi-geo-alt me-1"></i>Search Nearby</div>
+                </div>
+                <div class="toolbelt mt-3">
+
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <div class="search-options">
+
+                      <label class="custom-check">
+                        <input type="checkbox" id="optHotels" value="hotels">
+                        <span>Hotels</span>
+                      </label>
+
+                      <label class="custom-check">
+                        <input type="checkbox" id="optRestaurants" value="restaurants">
+                        <span>Restaurants</span>
+                      </label>
+
+                    </div>
+
+                    <button id="btnNearby" class="btn btn-primary nearby-btn">
+
+                      <i class="bi bi-search me-2"></i>
+                      Search Nearby
+
+                    </button>
+
+                  </div>
+
+                </div>
+                <div id="nearbyPanel" class="mt-3">
+                  <div class="tiny dim">Choose one or both options, pick a radius, then press “Search”.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ---------------- END ADDED ---------------- -->
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="py-4">
+    <div class="container">
+      <!-- Slim progress info -->
+      <div id="loading" class="spinner card-glass p-4 mb-3">
+        <div class="spinner-border" role="status" aria-hidden="true"></div>
+        <strong>Building your itinerary…</strong>
+      </div>
+
+      <div id="error" class="alert alert-danger d-none" role="alert"></div>
+
+      <!-- NEW: Sticky tabs wrapper -->
+      <div class="sticky-tabs">
+        <ul class="nav nav-pills mb-3 px-1" id="dayTabs" role="tablist" aria-label="Itinerary days"></ul>
+      </div>
+      <div class="tab-content" id="dayContent"></div>
+
+      <!-- Skeleton placeholder (visible before content) -->
+      <div id="skeletonHolder" class="mt-3">
+        <div class="card-glass p-3 d-none" id="skeletonCard">
+          <div class="skeleton rounded-3 mb-3" style="height:18px;width:160px;"></div>
+          <div class="skeleton rounded-3 mb-2" style="height:14px;width:60%;"></div>
+          <div class="skeleton rounded-3 mb-2" style="height:14px;width:70%;"></div>
+          <div class="skeleton rounded-3" style="height:14px;width:50%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARE / PRINT MODAL -->
+  <div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="shareModalLabel"><i class="bi bi-share me-2"></i>Share or Print</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="tiny mb-2">Copy a read-only link or print to PDF.</p>
+          <div class="input-group">
+            <input id="shareLink" type="text" class="form-control" readonly value="">
+            <button class="btn btn-outline-secondary" id="copyShare"><i class="bi bi-clipboard"></i></button>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button id="printBtn" class="btn btn-primary"><i class="bi bi-printer me-1"></i>Print / Save PDF</button>
+            <button id="openMaps" class="btn btn-outline-primary"><i class="bi bi-map me-1"></i>Open in Maps</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFCANVAS FILTERS (non-breaking; purely UI) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="filtersCanvas" aria-labelledby="filtersCanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="filtersCanvasLabel"><i class="bi bi-sliders me-1"></i>Display Options</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" value="" id="toggleDescriptions" checked>
+        <label class="form-check-label" for="toggleDescriptions">Show descriptions</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" value="" id="toggleDistances" checked>
+        <label class="form-check-label" for="toggleDistances">Show distances</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" value="" id="toggleTransport" checked>
+        <label class="form-check-label" for="toggleTransport">Show travel mode badges</label>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-sm btn-primary" data-bs-dismiss="offcanvas">Apply</button>
+      </div>
+      <hr>
+      <p class="tiny mb-0">These options only affect what you see; they don't change your saved plan.</p>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive"
+      aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Done</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" class="btn btn-primary rounded-circle btn-lg" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container text-center">
+
+      <div class="row">
+
+        <div class="col-md-4 mb-4">
+
+          <h5>About</h5>
+
+          <p>
+            Helping travelers create organized and memorable travel experiences.
+          </p>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+          <h5>Contact</h5>
+
+          <p>
+
+            <i class="fas fa-envelope me-2"></i>
+
+            tripmyway@gmail.com
+
+          </p>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="col-md-4 mb-4 footer-links">
+
+            <h5>Quick Links</h5>
+
+            <a href="/home">
+              <i class="fas fa-chevron-right"></i> Home
+            </a>
+
+            <a href="/sightseeing_suggestion">
+              <i class="fas fa-chevron-right"></i> Locations
+            </a>
+
+            <a href="/hotel">
+              <i class="fas fa-chevron-right"></i> Hotels
+            </a>
+
+            <a href="/findmyway">
+              <i class="fas fa-chevron-right"></i> Find My Way
+            </a>
+
+            <a href="/hotel_reviews">
+              <i class="fas fa-chevron-right"></i> Reviews
+            </a>
+
+            <a href="/routefinder">
+              <i class="fas fa-chevron-right"></i> Route Finder
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <hr>
+
+      <p>
+        &copy; 2026 GNDEC | All Rights Reserved
+      </p>
+
+    </div>
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar shrink
+    (function () {
+      const nav = document.querySelector('.navbar');
+      const shrink = () => window.scrollY > 80 ? nav.classList.add('shrink') : nav.classList.remove('shrink');
+      window.addEventListener('scroll', shrink, { passive: true }); shrink();
+    })();
+
+    // Tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+    // Toast helper
+    function showToast(msg) {
+      const el = document.getElementById('appToast');
+      document.getElementById('toastMsg').textContent = msg || 'Done';
+      const t = new bootstrap.Toast(el, { delay: 2000 });
+      t.show();
+    }
+
+    // Global slim load bar controls
+    const loadbar = document.getElementById('loadbar');
+    function loadbarStart() { loadbar.style.width = '45%'; }
+    function loadbarAdvance() { loadbar.style.width = '75%'; }
+    function loadbarDone() { loadbar.style.width = '100%'; setTimeout(() => { loadbar.style.width = '0' }, 400); }
+
+    // Util: minutes -> HH:MM
+    function m2hm(m) {
+      m = Math.max(0, parseInt(m || 0, 10));
+      const h = Math.floor(m / 60), mm = m % 60;
+      return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    }
+
+    // Read context from Jinja OR URL query (fallback)
+    function readContext() {
+      const q = new URLSearchParams(location.search);
+      const ctx = {
+        city: document.getElementById('summary-city')?.textContent.trim() || q.get('city') || '',
+        state: document.getElementById('summary-state')?.textContent.trim() || q.get('state') || '',
+        days: parseInt(document.getElementById('summary-days')?.textContent.trim() || q.get('days') || '1', 10),
+        start: document.getElementById('summary-time')?.textContent.split('–')[0]?.trim() || q.get('start') || '09:00',
+        stop: document.getElementById('summary-time')?.textContent.split('–')[1]?.trim() || q.get('stop') || '18:00',
+        lat: parseFloat(document.getElementById('summary-lat')?.textContent || q.get('lat')),
+        lon: parseFloat(document.getElementById('summary-lon')?.textContent || q.get('lon')),
+        categories: (document.getElementById('summary-cats')?.textContent || q.get('categories') || '')
+          .split(',').map(s => s.trim()).filter(Boolean)
+      };
+      return ctx;
+    }
+
+    document.getElementById('btnWeather')
+      ?.addEventListener('click', handleWeatherClick, { passive: true });
+
+    document.getElementById('btnNearby')
+      ?.addEventListener('click', handleNearbyClick, { passive: true });
+
+    // Copy coords
+    document.getElementById('copyCoords')?.addEventListener('click', async () => {
+      const ctx = readContext();
+      try {
+        await navigator.clipboard.writeText(`${ctx.lat}, ${ctx.lon}`);
+        showToast('Coordinates copied');
+      } catch { showToast('Could not copy'); }
+    });
+
+    // Theme toggle (purely UI)
+    document.getElementById('themeToggle')?.addEventListener('click', () => {
+      const html = document.documentElement;
+      const now = html.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-bs-theme', now);
+    });
+
+    // Build share link and print
+    const shareInput = document.getElementById('shareLink');
+    document.getElementById('copyShare')?.addEventListener('click', async () => {
+      if (shareInput?.value) { await navigator.clipboard.writeText(shareInput.value); showToast('Share link copied'); }
+    });
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+    document.getElementById('openMaps')?.addEventListener('click', () => {
+      const { lat, lon } = readContext();
+      if (!isNaN(lat) && !isNaN(lon)) {
+        window.open(`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`, '_blank', 'noopener');
+      }
+    });
+
+    // Back to top
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => { btt.style.display = window.scrollY > 400 ? 'inline-flex' : 'none'; }, { passive: true });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Render skeletons (enhanced perceived speed)
+    function showSkeletons(count = 2) {
+      const holder = document.getElementById('skeletonHolder');
+      const card = document.getElementById('skeletonCard');
+      if (!holder || !card) return;
+      holder.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const clone = card.cloneNode(true);
+        clone.id = '';
+        clone.classList.remove('d-none');
+        holder.appendChild(clone);
+      }
+    }
+    function hideSkeletons() {
+      const holder = document.getElementById('skeletonHolder');
+      if (holder) holder.innerHTML = '';
+    }
+
+    async function buildPlan() {
+      const ctx = readContext();
+      // guard
+      if (isNaN(ctx.lat) || isNaN(ctx.lon)) {
+        showError("Missing or invalid coordinates. Please go back and try again.");
+        return;
+      }
+      document.getElementById('loading').classList.remove('d-none');
+      loadbarStart();
+      showSkeletons(3);
+
+      try {
+        const payload = {
+          lat: ctx.lat, lon: ctx.lon,
+          stay_days: ctx.days,
+          start_time: ctx.start,
+          end_time: ctx.stop,
+          selected_domains: ctx.categories,     // your backend accepts this
+          include_restaurants: false,           // toggle if needed
+          max_pois_per_day: 6,
+          radius_m: 15000
+        };
+        const r = await fetch('/generate_schedule', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        loadbarAdvance();
+        if (!r.ok) { throw new Error('Planner failed: ' + r.status); }
+        const data = await r.json();
+
+        // Set share link with current params (read-only style)
+        if (shareInput) {
+          const u = new URL(location.href);
+          u.searchParams.set('city', ctx.city || '');
+          u.searchParams.set('state', ctx.state || '');
+          u.searchParams.set('days', ctx.days || '');
+          u.searchParams.set('start', ctx.start || '');
+          u.searchParams.set('stop', ctx.stop || '');
+          u.searchParams.set('lat', ctx.lat || '');
+          u.searchParams.set('lon', ctx.lon || '');
+          if (ctx.categories?.length) { u.searchParams.set('categories', ctx.categories.join(',')); }
+          shareInput.value = u.toString();
+        }
+
+        renderSchedule(data.schedule || {});
+        showToast('Itinerary ready');
+      } catch (err) {
+        console.error(err);
+        showError("Sorry, we couldn’t generate the plan right now.");
+      } finally {
+        document.getElementById('loading').classList.add('d-none');
+        hideSkeletons();
+        loadbarDone();
+      }
+    }
+
+    function showError(msg) {
+      const e = document.getElementById('error');
+      e.textContent = msg;
+      e.classList.remove('d-none');
+    }
+
+    function renderSchedule(schedule) {
+      const tabs = document.getElementById('dayTabs');
+      const content = document.getElementById('dayContent');
+      tabs.innerHTML = ''; content.innerHTML = '';
+
+      const days = Object.keys(schedule).sort((a, b) => {
+        const ia = parseInt(a.replace(/\D/g, ''), 10) || 0;
+        const ib = parseInt(b.replace(/\D/g, ''), 10) || 0;
+        return ia - ib;
+      });
+      if (!days.length) {
+        showError("No items found for the selected window/categories.");
+        return;
+      }
+
+      days.forEach((key, idx) => {
+        // tab
+        const li = document.createElement('li'); li.className = 'nav-item';
+        li.innerHTML = `
+          <button class="nav-link ${idx === 0 ? 'active' : ''}" id="tab-${key}" data-bs-toggle="pill"
+                  data-bs-target="#pane-${key}" type="button" role="tab" aria-controls="pane-${key}"
+                  aria-selected="${idx === 0 ? 'true' : 'false'}">
+            ${key.replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase())}
+          </button>`;
+        tabs.appendChild(li);
+
+        // pane
+        const pane = document.createElement('div');
+        pane.className = `tab-pane fade ${idx === 0 ? 'show active' : ''}`;
+        pane.id = `pane-${key}`;
+        pane.setAttribute('role', 'tabpanel');
+        pane.setAttribute('aria-labelledby', `tab-${key}`);
+
+        const day = schedule[key] || [];
+        if (!day.length) {
+          pane.innerHTML = `<div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-2"></i>No items for ${key}.</div>`;
+        } else {
+          const items = day
+            .filter(it =>
+              it.name &&
+              it.name.trim() !== '' &&
+              it.name.toLowerCase() !== 'unnamed' &&
+              it.name.toLowerCase() !== 'place'
+            )
+            .map(it => {
+              const isWalk = String(it.how_to_reach || '').toLowerCase().includes('walk');
+              const badge = isWalk
+                ? `<span class="badge badge-walk px-2 py-1 transport-badge">Walk</span>`
+                : `<span class="badge badge-drive px-2 py-1 transport-badge">Drive</span>`;
+              const dist = it.distance_km != null ? `${it.distance_km.toFixed(2)} km` : '';
+              return `
+              <div class="poi">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <div class="time-box"><i class="bi bi-alarm me-1"></i>${m2hm(it.arrival_min)}–${m2hm(it.depart_min)}</div>
+                  <div class="flex-grow-1">
+                  <div class="fw-semibold">
+
+  ${it.name}
+
+</div>
+
+<div class="tiny text-secondary mt-1">
+
+  <i class="fas fa-location-dot"></i>
+
+  ${it.address || 'Address unavailable'}
+
+</div>
+                    <div class="smallmuted poi-meta">
+                      <span class="transport-wrap">${badge}</span>
+                      <span class="ms-2">${it.category || ''}</span>
+                      ${dist ? `<span class="ms-2 distance-wrap">• ${dist}</span>` : `<span class="distance-wrap d-none"></span>`}
+                    </div>
+                    ${it.description ? `<div class="small text-secondary mt-1 desc-wrap">${it.description}</div>` : `<div class="desc-wrap d-none"></div>`}
+                  </div>
+                </div>
+              </div>`;
+            }).join('');
+          pane.innerHTML = `<div class="card-glass p-3">${items}</div>`;
+        }
+        content.appendChild(pane);
+      });
+
+      // Apply display toggles immediately
+      applyDisplayToggles();
+    }
+
+    // init
+    buildPlan();
+
+
+    function ctxOrError() {
+      const ctx = readContext();
+      if (isNaN(ctx.lat) || isNaN(ctx.lon)) {
+        throw new Error('Missing coordinates');
+      }
+      return ctx;
+    }
+
+    async function handleWeatherClick() {
+
+      console.log("Weather button clicked");
+
+      const panel = document.getElementById('weatherPanel');
+
+
+      try {
+
+        panel.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <div class="spinner-border spinner-border-sm"></div>
+                <span>Loading weather...</span>
+            </div>
+        `;
+
+        const ctx = readContext();
+
+        console.log("Context:", ctx);
+
+        if (isNaN(ctx.lat) || isNaN(ctx.lon)) {
+
+          panel.innerHTML = `
+                <div class="text-danger tiny">
+                    Latitude / Longitude not found
+                </div>
+            `;
+
+          return;
+        }
+
+        const response = await fetch(
+          `/api/weather_current?lat=${ctx.lat}&lon=${ctx.lon}`
+        );
+
+        console.log("Response Status:", response.status);
+
+        if (!response.ok) {
+
+          throw new Error(
+            `Weather API Error: ${response.status}`
+          );
+
+        }
+
+        const weather = await response.json();
+
+        console.log("Weather Data:", weather);
+
+        if (!weather.success) {
+
+          throw new Error(
+            weather.error || "Weather unavailable"
+          );
+
+        }
+
+        const iconUrl = weather.icon
+          ? `https://openweathermap.org/img/wn/${weather.icon}@2x.png`
+          : "";
+
+        panel.innerHTML = `
+            <div class="d-flex align-items-center gap-3">
+
+                ${iconUrl
+            ? `<img src="${iconUrl}" width="60" height="60">`
+            : ''
+          }
+
+                <div>
+
+                    <div class="fw-semibold">
+                        ${weather.name || "Destination"}
+                    </div>
+
+                    <div class="h4 mb-1">
+                        ${weather.temp_c}°C
+                    </div>
+
+                    <div class="tiny text-capitalize">
+                        ${weather.condition || "Unknown"}
+                    </div>
+
+                    <div class="tiny">
+                        Feels Like:
+                        ${weather.feels_like_c}°C
+                    </div>
+
+                    <div class="tiny">
+                        Humidity:
+                        ${weather.humidity}%
+                    </div>
+
+                    <div class="tiny">
+                        Wind:
+                        ${weather.wind_m_s} m/s
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+      }
+
+      catch (error) {
+
+        console.error(
+          "Weather Error:",
+          error
+        );
+
+        panel.innerHTML = `
+            <div class="text-danger tiny">
+                Could not load weather:
+                ${error.message}
+            </div>
+        `;
+      }
+    }
+
+    async function handleNearbyClick() {
+      const panel = document.getElementById('nearbyPanel');
+      const hotels = document.getElementById('optHotels')?.checked;
+      const restaurants = document.getElementById('optRestaurants')?.checked;
+      const radius = 3000;
+
+      if (!hotels && !restaurants) {
+        panel.innerHTML = `<div class="tiny dim">Please select at least one option.</div>`;
+        return;
+      }
+
+      try {
+        panel.innerHTML = `<div class="spinner"><div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div><span>Searching nearby…</span></div>`;
+        const { lat, lon } = ctxOrError();
+
+        const results = [];
+        if (hotels) {
+          const resHotels = await fetchGeoapify(lat, lon, radius, 'accommodation.hotel,accommodation.guest_house'); // hotels
+          results.push(...resHotels.map(r => ({ ...r, _type: 'Hotel' })));
+        }
+        if (restaurants) {
+          const resRest = await fetchGeoapify(lat, lon, radius, 'catering.restaurant,catering.cafe'); // restaurants
+          results.push(...resRest.map(r => ({ ...r, _type: 'Restaurant' })));
+        }
+
+        // sort by distance ASC, then rating/popularity desc
+        results.sort((a, b) => {
+          const da = a.distance || 0, db = b.distance || 0;
+          if (da !== db) return da - db;
+          const ra = (a.properties?.rating ?? a.properties?.rank?.popularity) || 0;
+          const rb = (b.properties?.rating ?? b.properties?.rank?.popularity) || 0;
+          return rb - ra;
+        });
+
+        if (!results.length) {
+
+          let selected = [];
+
+          if (hotels) {
+            selected.push("hotels");
+          }
+
+          if (restaurants) {
+            selected.push("restaurants");
+          }
+
+          panel.innerHTML = `
+        <div class="alert alert-info mb-0">
+
+            Currently no nearby
+            ${selected.join(" or ")}
+            are available within
+            ${Math.round(radius / 1000)} km.
+
+        </div>
+    `;
+
+          return;
+        }
+
+        panel.innerHTML = results
+          .filter(p => {
+
+            const name =
+              p.properties?.name;
+
+            return (
+              name &&
+              name.trim() !== '' &&
+              name.toLowerCase() !== 'unnamed' &&
+              name.toLowerCase() !== 'place'
+            );
+
+          })
+          .slice(0, 20)
+          .map((p) => {
+            const props = p.properties || {};
+            const name = props.name || '(Unnamed)';
+            const addr = [props.address_line1, props.address_line2].filter(Boolean).join(', ') || (props.formatted || '');
+            const dist = (p.distance != null) ? (p.distance / 1000).toFixed(2) + ' km' : '';
+            const rating = (props.rating != null) ? `Rating: ${props.rating}/5` :
+              (props.rank?.popularity ? `Popularity: ${props.rank.popularity}` : '');
+            const url = props.website || props.datasource?.raw?.url || '';
+            const phone = props.datasource?.raw?.phone || props.contact?.phone || '';
+            return `
+            <div class="nearby-card">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="fw-semibold">${name} <span class="pill ms-1">${p._type}</span></div>
+                  <div class="tiny">${addr || 'Address not available'}</div>
+                  <div class="tiny">${rating ? rating + ' • ' : ''}${dist ? 'Distance: ' + dist : ''}</div>
+                  ${phone ? `<div class="tiny">☎ ${phone}</div>` : ''}
+                  ${url ? `<a class="tiny linkish" href="${url}" target="_blank" rel="noopener">Website</a>` : ''}
+                </div>
+                <div class="text-end tiny dim">
+                  ${props.opening_hours ? `Hours: ${props.opening_hours}` : ''}
+                </div>
+              </div>
+            </div>`;
+          }).join('');
+      } catch (err) {
+
+        console.error("Nearby Search Error:", err);
+
+        panel.innerHTML = `
+        <div class="alert alert-warning mb-0">
+
+            Currently nearby places data
+            is unavailable.
+
+        </div>
+    `;
+      }
+    }
+
+    async function fetchGeoapify(
+      lat,
+      lon,
+      radius,
+      category
+    ) {
+
+      const url =
+        `/api/nearby_places?lat=${lat}` +
+        `&lon=${lon}` +
+        `&radius=${radius}` +
+        `&category=${encodeURIComponent(category)}`;
+
+      const r = await fetch(url);
+
+      if (!r.ok) {
+
+        throw new Error(
+          "Nearby API failed"
+        );
+
+      }
+
+      const data = await r.json();
+
+      if (!data.success) {
+
+        throw new Error(
+          data.error || "No nearby places found"
+        );
+
+      }
+
+      return (data.features || []).map(f => {
+
+        const [flon, flat] =
+          f.geometry?.coordinates ||
+          [lon, lat];
+
+        const distance = haversine(
+          lat,
+          lon,
+          flat,
+          flon
+        );
+
+        return {
+          ...f,
+          distance
+        };
+
+      });
+
+    }
+
+    // Haversine distance (meters)
+    function haversine(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (d) => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * sin2(dLon / 2);
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      function sin2(x) { return Math.sin(x) ** 2 }
+    }
+
+    // Display toggles (descriptions/distances/transport badges)
+    function applyDisplayToggles() {
+      const showDesc = document.getElementById('toggleDescriptions')?.checked !== false;
+      const showDist = document.getElementById('toggleDistances')?.checked !== false;
+      const showTrans = document.getElementById('toggleTransport')?.checked !== false;
+
+      document.querySelectorAll('.desc-wrap').forEach(n => n.classList.toggle('d-none', !showDesc));
+      document.querySelectorAll('.distance-wrap').forEach(n => n.classList.toggle('d-none', !showDist));
+      document.querySelectorAll('.transport-wrap').forEach(n => n.classList.toggle('d-none', !showTrans));
+      document.querySelectorAll('.transport-badge').forEach(n => n.classList.toggle('d-none', !showTrans));
+    }
+
+    document.getElementById('toggleDescriptions')?.addEventListener('change', applyDisplayToggles);
+    document.getElementById('toggleDistances')?.addEventListener('change', applyDisplayToggles);
+    document.getElementById('toggleTransport')?.addEventListener('change', applyDisplayToggles);
+
+    // Populate share link on open
+    const shareModal = document.getElementById('shareModal');
+    shareModal?.addEventListener('show.bs.modal', () => {
+      const ctx = readContext();
+      if (shareInput) {
+        const u = new URL(location.href);
+        u.searchParams.set('city', ctx.city || '');
+        u.searchParams.set('state', ctx.state || '');
+        u.searchParams.set('days', ctx.days || '');
+        u.searchParams.set('start', ctx.start || '');
+        u.searchParams.set('stop', ctx.stop || '');
+        u.searchParams.set('lat', ctx.lat || '');
+        u.searchParams.set('lon', ctx.lon || '');
+        if (ctx.categories?.length) { u.searchParams.set('categories', ctx.categories.join(',')); }
+        shareInput.value = u.toString();
+      }
+    });
+  </script>
+</body>
+
+</html>

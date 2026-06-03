@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sightseeing Suggestion | TripMyWay</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}?v=2">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --secondary: #4f46e5;
+      --light: #ffffff;
+      --dark: #111827;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --glass: rgba(255, 255, 255, 0.18);
+      --border: rgba(255, 255, 255, 0.2);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      --radius: 28px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top left, #dbeafe 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #f5d0fe 0%, transparent 30%),
+        #f8fafc;
+      color: var(--text);
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 16px 0;
+      transition: 0.4s ease;
+      z-index: 999;
+    }
+
+    .navbar.shrink {
+      padding: 10px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-brand {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      position: relative;
+      font-weight: 500;
+      color: var(--text) !important;
+      margin: 0 4px;
+      padding: 10px 16px !important;
+      border-radius: 14px;
+      transition: 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary) !important;
+      background: rgba(124, 58, 237, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background: rgba(124, 58, 237, 0.1);
+      color: var(--primary) !important;
+      font-weight: 600;
+    }
+
+    .dropdown-menu {
+      border: none;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-item {
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: 0.3s;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(124, 58, 237, 0.08);
+      color: var(--primary);
+    }
+
+    /* HERO */
+
+    .header-image {
+      position: relative;
+      height: 52vh;
+      margin-top: 90px;
+      border-radius: 0 0 40px 40px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(17, 24, 39, 0.55),
+          rgba(17, 24, 39, 0.45)),
+        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+
+    .header-image h1 {
+      position: relative;
+      z-index: 2;
+      color: white;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      max-width: 900px;
+      line-height: 1.2;
+      animation: fadeUp 1s ease;
+    }
+
+    .header-image i {
+      color: #c4b5fd;
+    }
+
+    /* FLOATING SEARCH BOX */
+
+    .main-container {
+      max-width: 1050px;
+      margin: -80px auto 50px;
+      position: relative;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 45px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 1s ease;
+    }
+
+    .main-container h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    .form-control {
+      height: 58px;
+      border-radius: 100px !important;
+      border: none;
+      padding-left: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      transition: 0.3s ease;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+      border: none;
+    }
+
+    .btn-custom {
+      height: 58px;
+      border-radius: 100px;
+      border: none;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 700;
+      transition: 0.4s ease;
+      box-shadow: 0 18px 35px rgba(124, 58, 237, 0.25);
+    }
+
+    .btn-custom:hover {
+      transform: translateY(-4px);
+      color: white;
+    }
+
+    /* RESULTS */
+
+    .results {
+      margin-top: 40px;
+    }
+
+    .result-card {
+      background: white;
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+      transition: 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .result-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .result-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.1);
+    }
+
+    .place-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .place-title strong {
+      font-size: 1.2rem;
+    }
+
+    .place-icon {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* GALLERY */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1300px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    .thumb {
+      overflow: hidden;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      transition: 0.5s ease;
+      background: white;
+    }
+
+    .thumb:hover {
+      transform: translateY(-10px);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: 0.6s ease;
+    }
+
+    .thumb:hover img {
+      transform: scale(1.08);
+    }
+
+    /* MODAL */
+
+    .modal-content {
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+    }
+
+    .modal-title {
+      font-weight: 800;
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 100px;
+      background: #111827;
+      color: white;
+      padding: 80px 0 30px;
+    }
+
+    footer h5 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    footer p {
+      color: #d1d5db;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp {
+
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px) {
+
+      .main-container {
+        margin: -60px 16px 40px;
+        padding: 28px;
+      }
+
+      .header-image {
+        height: 40vh;
+      }
+
+      .gallery {
+        padding: 20px;
+      }
+
+      .thumb img {
+        height: 220px;
+      }
+
+      .main-container h2 {
+        font-size: 1.8rem;
+      }
+
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-links h5 {
+      margin-bottom: 18px;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: 0.3s ease;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links a i {
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(6px);
+    }
+
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: white;
+      padding: 4px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg fixed-top navbar-light">
+
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+
+        <img src="/static/images/tour-ps-logo.png" alt="Logo" class="logo-img">
+
+        <span>TRIP MY WAY</span>
+
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
+          <li class="nav-item">
+            <a class="nav-link" href="/home">
+              <i class="fas fa-house me-1"></i>
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active" href="/sightseeing_suggestion">
+              <i class="fas fa-location-dot me-1"></i>
+              Locations
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/hotel">
+              <i class="fas fa-hotel me-1"></i>
+              Hotels
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/findmyway">
+              <i class="fas fa-map-location-dot me-1"></i>
+              Find My Way
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/hotels_reviews">
+              <i class="fas fa-star me-1"></i>
+              Reviews
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/routefinder">
+              <i class="fas fa-route me-1"></i>
+              Route Finder
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <header class="header-image">
+
+    <h1>
+
+      Discover Must-Visit Places
+
+      <i class="fas fa-earth-asia"></i>
+
+    </h1>
+
+  </header>
+
+  <!-- SEARCH SECTION -->
+
+  <main>
+
+    <div class="main-container shadow-sm">
+
+      <h2 class="text-center">
+
+        Find Sightseeing Places
+
+      </h2>
+
+      <div class="row g-3 align-items-center justify-content-center">
+
+        <div class="col-md-5">
+
+          <input type="text" id="stateSelect" class="form-control rounded-pill"
+            placeholder="Enter State (e.g., Rajasthan, Kerala)" />
+
+        </div>
+
+        <div class="col-md-5">
+
+          <input type="text" id="categorySelect" class="form-control rounded-pill"
+            placeholder="Enter Category (Historical, Religious, Leisure)" />
+
+        </div>
+
+        <div class="col-md-2 text-center">
+
+          <button id="searchBtn" class="btn btn-custom w-100">
+
+            <i class="fas fa-search me-2"></i>
+
+            Search
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- RESULTS -->
+
+      <div class="results mt-4">
+
+        <h4 class="text-center text-muted mb-4">
+
+          Suggestions
+
+        </h4>
+
+        <div id="results"></div>
+
+      </div>
+
+    </div>
+
+    <!-- GALLERY -->
+
+    <section class="gallery">
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+
+  <div class="modal fade" id="placeTypeModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content border-0 shadow-lg rounded-4">
+
+        <div class="modal-header border-0">
+
+          <h5 class="modal-title fw-bold">
+
+            <i class="fas fa-map-marked-alt me-2"></i>
+
+            What would you like to see?
+
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+        </div>
+
+        <div class="modal-body text-center pb-4">
+
+          <button id="famousPlacesBtn" class="btn btn-lg btn-custom w-100 mb-3">
+
+            <i class="fas fa-star me-2"></i>
+
+            Only Famous Places
+
+          </button>
+
+          <button id="allPlacesBtn" class="btn btn-outline-dark btn-lg w-100 rounded-pill">
+
+            <i class="fas fa-globe me-2"></i>
+
+            All Places
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container text-center">
+
+      <div class="row">
+
+        <div class="col-md-4 mb-4">
+
+          <h5>About</h5>
+
+          <p>
+            Helping travelers create organized and memorable travel experiences.
+          </p>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+          <h5>Contact</h5>
+
+          <p>
+
+            <i class="fas fa-envelope me-2"></i>
+
+            tripmyway@gmail.com
+
+          </p>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="col-md-4 mb-4 footer-links">
+
+            <h5>Quick Links</h5>
+
+            <a href="/home">
+              <i class="fas fa-chevron-right"></i> Home
+            </a>
+
+            <a href="/sightseeing_suggestion">
+              <i class="fas fa-chevron-right"></i> Locations
+            </a>
+
+            <a href="/hotel">
+              <i class="fas fa-chevron-right"></i> Hotels
+            </a>
+
+            <a href="/findmyway">
+              <i class="fas fa-chevron-right"></i> Find My Way
+            </a>
+
+            <a href="/hotels_reviews">
+              <i class="fas fa-chevron-right"></i> Reviews
+            </a>
+
+            <a href="/routefinder">
+              <i class="fas fa-chevron-right"></i> Route Finder
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <hr>
+
+      <p>
+        &copy; 2026 GNDEC | All Rights Reserved
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- Bootstrap bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <!-- KEEPING YOUR ORIGINAL SCRIPT EXACTLY SAME -->
+
+  <script>
+
+    // Shrink navbar on scroll
+    (function () {
+
+      const nav = document.querySelector('.navbar');
+      const shrinkPoint = 80;
+
+      const onScroll = () => {
+
+        window.scrollY > shrinkPoint
+          ? nav.classList.add('shrink')
+          : nav.classList.remove('shrink');
+
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      onScroll();
+
+      // Intersection Observer Animation
+      const observerOpts = { threshold: 0.12 };
+
+      if ('IntersectionObserver' in window) {
+
+        const thumbItems = document.querySelectorAll('.thumb');
+
+        const obsThumb = new IntersectionObserver((entries, o) => {
+
+          entries.forEach(e => {
+
+            if (e.isIntersecting) {
+
+              e.target.style.transform = 'none';
+              e.target.style.opacity = 1;
+
+              o.unobserve(e.target);
+
+            }
+
+          });
+
+        }, observerOpts);
+
+        thumbItems.forEach(t => {
+
+          t.style.opacity = 0;
+          t.style.transform = 'translateY(12px)';
+          t.style.transition =
+            'opacity .6s ease, transform .6s cubic-bezier(.2,.9,.25,1)';
+
+          obsThumb.observe(t);
+
+        });
+
+      } else {
+
+        document.querySelectorAll('.thumb').forEach(t => {
+
+          t.style.opacity = 1;
+          t.style.transform = 'none';
+
+        });
+
+      }
+
+      // Hero parallax
+      const hero = document.querySelector('.header-image');
+
+      if (
+        hero &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+
+        window.addEventListener('mousemove', (e) => {
+
+          const pctX = (e.clientX / window.innerWidth) - 0.5;
+          const pctY = (e.clientY / window.innerHeight) - 0.5;
+
+          hero.style.transform =
+            `translate3d(${pctX * 6}px, ${pctY * 4}px, 0)`;
+
+          clearTimeout(hero._t);
+
+          hero._t = setTimeout(() => {
+
+            hero.style.transform = '';
+
+          }, 120);
+
+        }, { passive: true });
+
+      }
+
+    })();
+
+    // Escape HTML
+    function escapeHtml(str) {
+
+      if (!str && str !== 0) return '';
+
+      return String(str).replace(/[&<>"'`=\/]/g, function (s) {
+
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+          '/': '&#x2F;',
+          '`': '&#x60;',
+          '=': '&#x3D;'
+        }[s];
+
+      });
+
+    }
+
+    // Check invalid names
+    function isValidPlaceName(name) {
+
+      if (!name) return false;
+
+      const cleaned = name.trim().toLowerCase();
+
+      const invalidWords = [
+        'unknown',
+        'unnamed',
+        'unnamed place',
+        'null',
+        'undefined',
+        'n/a',
+        'na',
+        '-',
+        'no name',
+        'unnamed road'
+      ];
+
+      // Remove invalid keywords
+      if (invalidWords.some(word => cleaned.includes(word))) {
+        return false;
+      }
+
+      // Remove very short names
+      if (cleaned.length < 3) return false;
+
+      // Remove numeric-only names
+      if (/^[0-9\s]+$/.test(cleaned)) return false;
+
+      return true;
+
+    }
+
+    // Famous place checker
+    function isFamousPlace(place) {
+
+      const text = (
+        (place.name || '') +
+        ' ' +
+        (place.category || '') +
+        ' ' +
+        (place.kinds || '')
+      ).toLowerCase();
+
+      const famousKeywords = [
+
+        'tourism',
+        'tourist',
+        'heritage',
+        'unesco',
+        'museum',
+        'monument',
+        'temple',
+        'fort',
+        'palace',
+        'historical',
+        'history',
+        'famous',
+        'landmark',
+        'national park',
+        'wildlife',
+        'sanctuary',
+        'religious',
+        'cathedral',
+        'mosque',
+        'church',
+        'lake',
+        'waterfall',
+        'hill station',
+        'beach',
+        'garden',
+        'park'
+
+      ];
+
+      return famousKeywords.some(keyword =>
+        text.includes(keyword)
+      );
+
+    }
+
+    // Remove duplicates
+    function removeDuplicatePlaces(places) {
+
+      const seen = new Set();
+
+      return places.filter(place => {
+
+        const key = (place.name || '')
+          .trim()
+          .toLowerCase();
+
+        if (seen.has(key)) {
+
+          return false;
+
+        }
+
+        seen.add(key);
+
+        return true;
+
+      });
+
+    }
+
+    async function findPlacesGeo() {
+
+      const state =
+        document.getElementById("stateSelect").value.trim();
+
+      const category =
+        document.getElementById("categorySelect").value.trim();
+
+      const resultsDiv =
+        document.getElementById("results");
+
+      resultsDiv.innerHTML = "";
+
+      if (!state || !category) {
+
+        resultsDiv.innerHTML = `
+        <p class='text-center text-danger'>
+          <i class='fas fa-triangle-exclamation me-2'></i>
+          Please enter both state and category.
+        </p>
+      `;
+
+        return;
+
+      }
+
+      // Loading
+      resultsDiv.innerHTML = `
+      <p class='text-center muted'>
+        <i class='fas fa-spinner fa-spin me-2'></i>
+        Searching famous sightseeing places...
+      </p>
+    `;
+
+      try {
+
+        const resp = await fetch("/suggest_geo", {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            state,
+            category
+          })
+
+        });
+
+        const json = await resp.json();
+
+        if (!resp.ok) {
+
+          resultsDiv.innerHTML = `
+          <p class='text-center text-danger'>
+            Error: ${json.error || 'Failed to fetch'}
+          </p>
+        `;
+
+          return;
+
+        }
+
+        let places = json.places || [];
+
+        // Remove invalid names
+        places = places.filter(place =>
+          isValidPlaceName(place.name)
+        );
+
+        // Remove duplicates
+        places = removeDuplicatePlaces(places);
+
+        // Famous mode
+        if (selectedPlaceMode === "famous") {
+
+          places = places.filter(place =>
+            isFamousPlace(place)
+          );
+
+        }
+
+        // Sort by distance if available
+        places.sort((a, b) => {
+
+          const d1 = a.distance_km || 99999;
+          const d2 = b.distance_km || 99999;
+
+          return d1 - d2;
+
+        });
+
+        // No results
+        if (!places.length) {
+
+          resultsDiv.innerHTML = `
+          <p class='text-center muted'>
+            No proper sightseeing places found.
+          </p>
+        `;
+
+          return;
+
+        }
+
+        resultsDiv.innerHTML = "";
+
+        places.forEach((p, idx) => {
+
+          const card = document.createElement('div');
+
+          card.className = 'result-card';
+
+          card.innerHTML = `
+
+          <div class="place-title">
+
+            <i class="fas fa-map-marker-alt place-icon"></i>
+
+            <strong>${escapeHtml(p.name)}</strong>
+
+          </div>
+
+          <em class="muted">
+
+            <i class="fas fa-layer-group me-1"></i>
+
+            ${escapeHtml(
+            p.category ||
+            p.kinds ||
+            'Tourist Attraction'
+          )}
+
+          </em><br>
+
+          ${p.address ? `
+            <small>
+              <i class="fas fa-location-dot me-1"></i>
+              ${escapeHtml(p.address)}
+            </small><br>
+          ` : ''}
+
+          ${p.distance_km !== undefined ? `
+            <small>
+              <i class="fas fa-route me-1"></i>
+              Distance:
+              ${Number(p.distance_km).toFixed(2)} km
+            </small>
+          ` : ''}
+
+        `;
+
+          resultsDiv.appendChild(card);
+
+          setTimeout(() => {
+
+            card.classList.add('visible');
+
+          }, 80 * idx);
+
+        });
+
+      } catch (err) {
+
+        console.error(err);
+
+        resultsDiv.innerHTML = `
+        <p class='text-center text-danger'>
+          An unexpected error occurred.
+        </p>
+      `;
+
+      }
+
+    }
+
+    let selectedPlaceMode = "all";
+
+    document
+      .getElementById("searchBtn")
+      .addEventListener("click", () => {
+
+        const modal = new bootstrap.Modal(
+          document.getElementById("placeTypeModal")
+        );
+
+        modal.show();
+
+      });
+
+    document
+      .getElementById("famousPlacesBtn")
+      .addEventListener("click", () => {
+
+        selectedPlaceMode = "famous";
+
+        bootstrap.Modal
+          .getInstance(
+            document.getElementById("placeTypeModal")
+          )
+          .hide();
+
+        findPlacesGeo();
+
+      });
+
+    document
+      .getElementById("allPlacesBtn")
+      .addEventListener("click", () => {
+
+        selectedPlaceMode = "all";
+
+        bootstrap.Modal
+          .getInstance(
+            document.getElementById("placeTypeModal")
+          )
+          .hide();
+
+        findPlacesGeo();
+
+      });
+
+    // Enter key support
+    ['stateSelect', 'categorySelect'].forEach(id => {
+
+      document
+        .getElementById(id)
+        .addEventListener("keydown", function (e) {
+
+          if (e.key === "Enter") {
+
+            e.preventDefault();
+
+            findPlacesGeo();
+
+          }
+
+        });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
